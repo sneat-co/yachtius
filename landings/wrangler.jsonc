@@ -15,6 +15,7 @@
   // a custom domain requires the deploy token to carry Zone:DNS:Edit for the
   // yachtius.app zone — a plain `workers`-only token cannot create it.
   "routes": [
+    { "pattern": "yachtius.com", "custom_domain": true },
     { "pattern": "yachtius.app", "custom_domain": true }
   ]
 }
