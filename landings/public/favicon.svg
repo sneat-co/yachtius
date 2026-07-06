@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Yachtius">
+  <rect width="64" height="64" rx="14" fill="#0f2b46"/>
+  <!-- mainsail + jib on a hull -->
+  <path d="M33 12 L33 40 L18 40 Z" fill="#22d3ee"/>
+  <path d="M35 18 L35 40 L47 40 Z" fill="#67e8f9" opacity="0.9"/>
+  <!-- waterline -->
+  <path d="M12 46 q6 4 12 0 t12 0 t12 0" fill="none" stroke="#e2c290" stroke-width="3" stroke-linecap="round"/>
+</svg>

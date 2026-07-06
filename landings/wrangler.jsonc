@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yachtius",
+  "compatibility_date": "2026-06-23",
+  "workers_dev": true,
+  // www -> apex (yachtius.app) is handled by a zone-level Cloudflare Redirect
+  // Rule (Rules -> Redirect Rules), which runs before Workers and keeps
+  // static-asset serving free. This worker stays pure static assets.
+  "assets": {
+    "directory": "./dist"
+  },
+  // yachtius.app + www are attached to this worker as Cloudflare **Custom
+  // Domains** (Cloudflare manages the proxied DNS record + TLS cert). NOTE:
+  // attaching/creating a custom domain requires the deploy token to have
+  // Zone:DNS:Edit for the yachtius.app zone — a `workers`-only token cannot
+  // create them (do it once in the dashboard, then CI keeps them in sync).
+  "routes": [
+    { "pattern": "yachtius.app", "custom_domain": true },
+    { "pattern": "www.yachtius.app", "custom_domain": true }
+  ]
+}

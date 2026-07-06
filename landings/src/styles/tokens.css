@@ -1,0 +1,37 @@
+/*
+ * Yachtius design tokens — "calm water, clear horizon".
+ * Deep harbour-navy with a bright aqua/teal accent and a warm sand/rope note —
+ * the emotional register of confident, unworried boat ownership. Deliberately
+ * distinct from Surpriseless's indigo/amber and Motorius's blue/orange cockpit.
+ */
+:root {
+  /* Brand — teal primary, aqua light, warm sand accent, harbour-navy ink */
+  --b-primary: #0e7490;
+  --b-primary-strong: #155e75;
+  --b-sky: #67e8f9;
+  --b-accent: #d9a441;        /* warm sand/rope accent */
+  --b-accent-soft: #f6e6c6;
+  --b-ink: #0f2b46;           /* harbour navy — text + footer */
+  --b-muted: #55677a;
+
+  /* Chrome */
+  --b-bg: #f5fafc;
+  --b-surface: #ffffff;
+  --b-soft: #e9f3f6;
+  --b-hero-1: #e2f4f8;
+  --b-hero-2: #cfe8ef;
+  --b-border: #dbe7ec;
+  --b-danger: #d64545;
+
+  /* Status pills */
+  --b-live-bg: #cffafe;
+  --b-live-ink: #155e75;
+  --b-soon-bg: #eaf0f2;
+  --b-soon-ink: #55677a;
+
+  /* Type & shape */
+  --b-font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --b-radius: 16px;
+  --b-radius-pill: 999px;
+  --b-shadow: 0 10px 26px rgba(15, 43, 70, 0.13);
+}

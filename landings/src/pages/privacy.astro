@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Privacy — Yachtius"
+  description="How Yachtius handles your information: privacy-first, you own your boat data, and we never sell it."
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Privacy</p>
+      <h1>Your boat, your records — kept safe, and yours</h1>
+      <p>
+        Yachtius only earns its place if you trust it with the details of your
+        boat. So privacy isn't an afterthought here; it's the foundation the whole
+        product stands on.
+      </p>
+
+      <h2>You own your data</h2>
+      <p>
+        Your vessel, its gear, documents, logs and costs belong to you. They live
+        in your own space, and you can review, export and remove them at any time.
+        We ask only for what a useful record needs, and we never sell it or mine it
+        for advertising.
+      </p>
+
+      <h2>Portable by design</h2>
+      <p>
+        A boat's history should follow the boat, not get locked in an app. When you
+        sell the vessel or bring on new crew, its record travels with it — because
+        it was always yours.
+      </p>
+
+      <h2>On your side</h2>
+      <p>
+        When Yachtius surfaces a cheaper insurance, marina or maintenance quote,
+        that figure is real and vendor-neutral — we're here to help you decide,
+        never to push you toward whoever pays us.
+      </p>
+
+      <h2>This is an early page</h2>
+      <p>
+        Yachtius is in active development. This page will grow into a full privacy
+        policy as the product launches. Questions in the meantime? Reach us via the
+        <a href="https://sneat.co" target="_blank" rel="noopener">Sneat platform</a>.
+      </p>
+
+      <p class="back"><a href="/">← Back to home</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose { max-width: 720px; }
+  .prose h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin-bottom: var(--space-3); }
+  .prose h2 { font-size: 1.25rem; margin-top: var(--space-4); }
+  .back { margin-top: var(--space-4); font-weight: 600; }
+</style>

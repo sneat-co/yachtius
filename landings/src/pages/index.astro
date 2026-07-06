@@ -1,0 +1,204 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const steps = [
+  { icon: "⛵", title: "Add your boat", text: "Type, name, length, hull ID, engine(s) — then its sails, electronics and safety gear. One home per vessel." },
+  { icon: "🦺", title: "Log the expiry dates", text: "Flares, lifejackets, liferaft service, EPIRB, extinguishers, registration, insurance — Yachtius warns you before they lapse." },
+  { icon: "🛠️", title: "Keep the logs", text: "Haul-out, antifoul, engine service, a voyage or a repair — a few taps, and the boat's history builds itself." },
+  { icon: "💶", title: "See what it costs", text: "Berth, insurance, haul-out and service — the true annual cost of the boat, and what's coming next." },
+];
+
+const keeps = [
+  { icon: "🪪", title: "Vessel & registration", text: "Profile, ship's papers and ownership — the whole identity of the boat." },
+  { icon: "🦺", title: "Safety-equipment inventory", text: "Every flare, lifejacket, liferaft and EPIRB with its expiry date, flagged in time." },
+  { icon: "🏗️", title: "Haul-out & winterisation", text: "Lift, antifoul, launch and lay-up — planned for the season, never forgotten." },
+  { icon: "⚙️", title: "Maintenance & engine logs", text: "Engine hours, services and repairs across engines, rigging and sails." },
+  { icon: "📄", title: "Documents", text: "Registration, insurance, marina agreement, survey and manuals, filed per boat." },
+  { icon: "🧭", title: "Voyage log", text: "Passages and engine hours, kept as the story of the boat." },
+  { icon: "👥", title: "Crew & suppliers", text: "Crew, marina, surveyor, rigger and engineer — the boat's contacts in one place." },
+  { icon: "💶", title: "Expenses & running costs", text: "What the boat really costs to keep afloat, season after season." },
+];
+
+const why = [
+  { icon: "🦺", title: "Nothing expires unnoticed" },
+  { icon: "🗂️", title: "Certificates always to hand" },
+  { icon: "📉", title: "Know the true cost" },
+  { icon: "⚓", title: "For ordinary owners, not just superyachts" },
+  { icon: "🔒", title: "You own your data" },
+  { icon: "🆓", title: "Free to start" },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Everything about your boat <span class="accent">in one place.</span></h1>
+      <p class="lede">
+        Sailing yachts, motor yachts, catamarans, cruisers — Yachtius keeps every
+        haul-out, renewal, safety-gear expiry, document and cost in one home per
+        vessel. Built for <em>ordinary boat owners</em>, not just superyachts.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+        <a class="btn btn-secondary" href="#how-it-works">How it works</a>
+      </div>
+      <p class="microcopy">🦺 Expiry reminders · 🔒 Privacy-first · 🆓 Free to start</p>
+    </div>
+  </section>
+
+  <!-- Problem framing -->
+  <section class="section problem">
+    <div class="container text-center section-head">
+      <p class="eyebrow">The sailing is the easy part.</p>
+      <h2>Your boat's papers, dates and gear live in a soggy folder and five spreadsheets.</h2>
+      <p>
+        The registration is in a drawer, the insurance is in an email, the flares
+        expired last spring, and no one's sure when the liferaft was last serviced.
+        Yachtius gathers all of it into one clear place — so nothing lapses, the
+        certificates are always to hand, and you finally know what the boat costs.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works" class="section soft">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From soggy folder to one clear logbook</h2>
+      </div>
+      <div class="grid grid-4">
+        {steps.map((s) => (
+          <article class="step">
+            <span class="icon" aria-hidden="true">{s.icon}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What it keeps -->
+  <section id="keeps" class="section">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">What it keeps together</p>
+        <h2>One home for the whole life of the boat</h2>
+      </div>
+      <div class="grid grid-4">
+        {keeps.map((k) => (
+          <article class="feature">
+            <span class="icon" aria-hidden="true">{k.icon}</span>
+            <h3>{k.title}</h3>
+            <p>{k.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section id="why" class="section soft">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">Why Yachtius</p>
+        <h2>Ownership, handled — from the dock up</h2>
+      </div>
+      <div class="grid grid-3 why-grid">
+        {why.map((w) => (
+          <div class="why-item">
+            <span class="icon" aria-hidden="true">{w.icon}</span>
+            <span class="why-title">{w.title}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ecosystem -->
+  <section id="ecosystem" class="section">
+    <div class="container text-center section-head">
+      <p class="eyebrow">Part of Sneat</p>
+      <h2>Not another silo — it plugs into everything you already own</h2>
+      <p>
+        A boat in Yachtius is a real Sneat asset — and so is every engine, sail,
+        electronic and piece of safety gear — so it works with the rest of the
+        platform: documents, calendars, contacts and cost forecasting are shared,
+        not re-typed. And when insurance or marina cover is due, get fresh quotes
+        with <a href="https://requoter.app" target="_blank" rel="noopener">ReQuoter</a>.
+      </p>
+      <p class="ecosystem-links">
+        <a href="https://motorius.app" target="_blank" rel="noopener">Own a car too? → Motorius</a>
+        &nbsp;·&nbsp;
+        <a href="https://sneat.co" target="_blank" rel="noopener">Explore the Sneat platform →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Waitlist CTA -->
+  <section id="waitlist" class="section soft">
+    <div class="container text-center section-head">
+      <p class="eyebrow">Early access</p>
+      <h2>Be first aboard</h2>
+      <p>
+        Yachtius is being built now. Join the waitlist and we'll let you know the
+        moment you can add your first boat — free.
+      </p>
+      <div class="cta-row center">
+        <a class="btn btn-primary" href="mailto:hello@sneat.co?subject=Join%20the%20Yachtius%20waitlist&body=Count%20me%20in%20for%20early%20access%20to%20Yachtius.">Join the waitlist</a>
+        <a class="btn btn-secondary" href="https://sneat.co" target="_blank" rel="noopener">About Sneat</a>
+      </div>
+      <p class="microcopy">We'll only email you about Yachtius. No spam, ever.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(160deg, var(--hero-1), var(--hero-2));
+    padding-block: var(--space-5);
+    text-align: center;
+  }
+  .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); max-width: 15ch; margin-inline: auto; }
+  .accent { color: var(--color-accent); }
+  .lede {
+    max-width: 60ch;
+    margin: var(--space-2) auto var(--space-3);
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    color: var(--color-text-muted);
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; }
+  .cta-row.center { margin-top: var(--space-2); }
+  .microcopy { margin-top: var(--space-2); font-size: 0.9rem; font-weight: 600; color: var(--color-text-muted); }
+
+  .step, .feature {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    box-shadow: var(--shadow);
+    height: 100%;
+  }
+  .step .icon, .feature .icon { font-size: 2rem; }
+  .step h3, .feature h3 { font-size: 1.1rem; margin: 0.5rem 0 0.3rem; }
+  .step p, .feature p { font-size: 0.9rem; margin: 0; }
+
+  .why-grid { gap: var(--space-2); }
+  .why-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    padding: 0.7rem 1.1rem;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+  }
+  .why-item .icon { font-size: 1.3rem; }
+  .why-title { font-size: 0.95rem; }
+
+  .ecosystem-links { margin-top: var(--space-2); font-weight: 600; }
+</style>
