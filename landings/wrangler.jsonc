@@ -9,11 +9,16 @@
   // route here: the zone's imported www record is proxied, and attaching www
   // as a second custom domain conflicts with it (error 100117). The worker
   // owns the apex only.
-  "assets": { "directory": "./dist" },
-  // yachtius.app is attached to this worker as a Cloudflare **Custom Domain**
-  // (Cloudflare manages the proxied DNS record + TLS cert). Creating/attaching
-  // a custom domain requires the deploy token to carry Zone:DNS:Edit for the
-  // yachtius.app zone — a plain `workers`-only token cannot create it.
+  // A worker script (worker.js) runs first (run_worker_first) so it can
+  // 301-redirect yachtius.app -> yachtius.com before static-asset matching;
+  // yachtius.com falls through to the static Astro build via the ASSETS binding.
+  "main": "worker.js",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true },
+  // yachtius.com and yachtius.app are both attached to this worker as Cloudflare
+  // **Custom Domains** (Cloudflare manages the proxied DNS record + TLS cert).
+  // yachtius.app stays attached only so the worker can redirect it to .com.
+  // Creating/attaching a custom domain requires the deploy token to carry
+  // Zone:DNS:Edit for the zone — a plain `workers`-only token cannot create it.
   "routes": [
     { "pattern": "yachtius.com", "custom_domain": true },
     { "pattern": "yachtius.app", "custom_domain": true }
