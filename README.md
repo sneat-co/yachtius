@@ -19,6 +19,22 @@ Product vision and the SpecScore Idea + Features live in
 [`backstage`](https://github.com/sneat-co/backstage): `spec/ideas/yachtius.md`
 and `spec/features/yachtius/**`.
 
+## Live app & deployment
+
+**yachtius.app is live** — the Astro landing plus the root-mounted Angular boats
+cockpit, served by one Cloudflare worker.
+
+The deployable origin (landing + app) is built and deployed from the
+[`assetus`](https://github.com/sneat-co/assetus) repo at `landings-yachtius/`
+(its `pnpm build` builds this marketing landing *and* the `yachtius-app` Angular
+surface, then assembles a single `dist/`). The app source lives in
+`assetus/frontend/apps/yachtius-app`.
+
+This repo's `landings/` is the **marketing-content source**; mirror any copy
+changes into `assetus/landings-yachtius/` until the two are consolidated. Do
+**not** run this repo's deploy workflow — it would clobber the app-hosting
+worker (see `.github/workflows/deploy-landings.yml`).
+
 ## `landings/` — the marketing site (yachtius.app)
 
 A static **Astro** landing site, deployed to **Cloudflare** (Workers static
