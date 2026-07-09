@@ -1,15 +1,22 @@
 name: Deploy landing (Cloudflare)
 
-# yachtius.com (+ the yachtius.app 301 redirect) is served from a single
-# Cloudflare worker built from this repo's landings/ (pure Astro static build;
-# landings/worker.js redirects .app -> .com). Deploy via the shared reusable
-# workflow so every Sneat landing deploys the same way.
+# Deploys the yachtius landing (landings/) to
+# Cloudflare (Workers static assets) via the shared reusable cf-deploy
+# workflow (sneat-co/cicd), so every Sneat site deploys the same way and every
+# deploy is visible/auditable in GitHub Actions.
 #
-# Manual (workflow_dispatch) until the org-level CLOUDFLARE_API_TOKEN +
-# CLOUDFLARE_ACCOUNT_ID secrets exist. Once they do, switch to:
-#   on: { push: { branches: [main], paths: [landings/**] } }
+# Auth is org-level: CLOUDFLARE_API_TOKEN org secret + CLOUDFLARE_ACCOUNT_ID
+# org variable (an identifier, not a secret). No per-repo secrets needed.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - landings/**
+
+concurrency:
+  group: deploy-landings-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   deploy:
