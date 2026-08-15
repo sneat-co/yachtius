@@ -19,29 +19,22 @@ Product vision and the SpecScore Idea + Features live in
 [`backstage`](https://github.com/sneat-co/backstage): `spec/ideas/yachtius.md`
 and `spec/features/yachtius/**`.
 
-## Live app & deployment
+## Live landing & deployment
 
-**yachtius.app is live** — the Astro landing plus the root-mounted Angular boats
-cockpit, served by one Cloudflare worker.
+**yachtius.com is live** as the canonical Astro landing. `yachtius.app` and
+`www.yachtius.app` preserve the requested path and query while redirecting to
+the matching `https://yachtius.com` URL.
 
-The deployable origin (landing + app) is built and deployed from the
-[`assetus`](https://github.com/sneat-co/assetus) repo at `landings-yachtius/`
-(its `pnpm build` builds this marketing landing *and* the `yachtius-app` Angular
-surface, then assembles a single `dist/`). The app source lives in
-`assetus/frontend/apps/yachtius-app`.
+This repository's `landings/` directory is the sole deployable source for both
+origins. It builds and deploys the Cloudflare Worker named `yachtius`; Assetus
+no longer carries or deploys the former `landings-yachtius/` copy. The future
+owner cockpit remains separate from this landing deployment.
 
-This repo's `landings/` is the **marketing-content source**; mirror any copy
-changes into `assetus/landings-yachtius/` until the two are consolidated. Do
-**not** run this repo's deploy workflow — it would clobber the app-hosting
-worker (see `.github/workflows/deploy-landings.yml`).
-
-## `landings/` — the marketing site (yachtius.app)
+## `landings/` — the marketing site (yachtius.com)
 
 A static **Astro** landing site, deployed to **Cloudflare** (Workers static
-assets) at the `yachtius.app` root. This follows the Sneat
-**site-hosting-pattern**: a fast, crawlable Astro landing owns the root (`/`),
-and the signed-in Angular app will later mount under the `/pwa/` path prefix
-(the `.app`-TLD variant of the pattern).
+assets) at the `yachtius.com` root. The same Worker owns `yachtius.app` only to
+redirect it to the canonical `.com` origin.
 
 ```sh
 cd landings
@@ -54,15 +47,16 @@ pnpm preview   # preview the static build
 ### Deploy
 
 `landings/wrangler.jsonc` declares the worker (`yachtius`) and attaches
-`yachtius.app` + `www.yachtius.app` as Cloudflare **Custom Domains**. Deploy is
-manual via the **Deploy landings (Cloudflare)** GitHub Action
-(`workflow_dispatch`), which requires the `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID` repository secrets. Locally:
+`yachtius.com` + `yachtius.app` as Cloudflare **Custom Domains**. The **Deploy
+landing (Cloudflare)** GitHub Action deploys automatically after a push to
+`main` that changes `landings/**`; `workflow_dispatch` remains available for an
+intentional recovery redeploy. It uses the organization
+`CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID` variable. Locally:
 
 ```sh
 cd landings
 pnpm build
-npx wrangler deploy --config wrangler.jsonc
+pnpm exec wrangler deploy --config wrangler.jsonc
 ```
 
 > Attaching/creating a custom domain requires the deploy token to carry
