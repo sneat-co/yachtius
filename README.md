@@ -23,18 +23,19 @@ and `spec/features/yachtius/**`.
 
 **yachtius.com is live** as the canonical Astro landing. `yachtius.app` and
 `www.yachtius.app` preserve the requested path and query while redirecting to
-the matching `https://yachtius.com` URL.
+the matching `https://yachtius.com` URL via zone-level Cloudflare Redirect Rules
+(no Worker code).
 
 This repository's `landings/` directory is the sole deployable source for both
-origins. It builds and deploys the Cloudflare Worker named `yachtius`; Assetus
+origins. It builds and deploys the assets-only Cloudflare Worker named `yachtius` (no Worker script); Assetus
 no longer carries or deploys the former `landings-yachtius/` copy. The future
 owner cockpit remains separate from this landing deployment.
 
 ## `landings/` — the marketing site (yachtius.com)
 
 A static **Astro** landing site, deployed to **Cloudflare** (Workers static
-assets) at the `yachtius.com` root. The same Worker owns `yachtius.app` only to
-redirect it to the canonical `.com` origin.
+assets, no Worker script) at the `yachtius.com` root. `yachtius.app` is redirected
+to the canonical `.com` origin by a zone Redirect Rule, not by code.
 
 ```sh
 cd landings
