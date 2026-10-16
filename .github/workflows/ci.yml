@@ -39,8 +39,8 @@ jobs:
         working-directory: landings
         run: pnpm test:coverage
 
-      - name: Validate Cloudflare bundle
+      - name: Validate Cloudflare assets-only deploy
         working-directory: landings
         run: >-
           pnpm exec wrangler deploy --dry-run --config wrangler.jsonc
-          --outdir "${RUNNER_TEMP}/yachtius-worker"
+          --outdir "${RUNNER_TEMP}/yachtius-assets"

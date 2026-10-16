@@ -3,20 +3,20 @@
   "name": "yachtius",
   "compatibility_date": "2026-06-23",
   "workers_dev": true,
-  // www -> apex is handled by a zone-level Cloudflare **Redirect Rule**
-  // (Rules -> Redirect Rules): www.yachtius.app/* -> https://yachtius.app/<path> (301),
-  // which runs at the edge before origin. www is deliberately NOT a worker
-  // route here: the zone's imported www record is proxied, and attaching www
-  // as a second custom domain conflicts with it (error 100117). The worker
-  // owns the apex only.
-  // A worker script (worker.js) runs first (run_worker_first) so it can
-  // 301-redirect yachtius.app -> yachtius.com before static-asset matching;
-  // yachtius.com falls through to the static Astro build via the ASSETS binding.
-  "main": "worker.js",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true },
+  // Assets-only: NO Worker script. Every request is answered by Cloudflare static
+  // assets (free, never billed against the Workers request quota).
+  //
+  // Host redirects are zone-level Cloudflare **Redirect Rules**, not code:
+  //   yachtius.app/*     -> https://yachtius.com/<path>?<query>  (301)
+  //   www.yachtius.app/* -> https://yachtius.com/<path>?<query>  (301)
+  // They run at the edge before this deployment is reached. www is deliberately NOT a
+  // route here: the zone's imported www record is proxied, and attaching www as a second
+  // custom domain conflicts with it (error 100117).
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
   // yachtius.com and yachtius.app are both attached to this worker as Cloudflare
   // **Custom Domains** (Cloudflare manages the proxied DNS record + TLS cert).
-  // yachtius.app stays attached only so the worker can redirect it to .com.
+  // yachtius.app stays attached only so its DNS record stays proxied for the zone
+  // redirect rule above; it can be dropped once that record is owned elsewhere.
   // Creating/attaching a custom domain requires the deploy token to carry
   // Zone:DNS:Edit for the zone — a plain `workers`-only token cannot create it.
   "routes": [

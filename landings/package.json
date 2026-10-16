@@ -10,8 +10,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "pnpm run build && pnpm run test:coverage",
-    "test:coverage": "pnpm run test:worker:coverage && pnpm run test:landing:coverage",
-    "test:worker:coverage": "node --test --experimental-test-coverage --test-coverage-include=worker.js --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 test/worker.test.mjs",
+    "test:coverage": "pnpm run test:landing:coverage",
     "test:landing:coverage": "playwright test test/landing-runtime.test.mjs --workers=1"
   },
   "dependencies": {
