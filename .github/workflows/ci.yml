@@ -26,6 +26,7 @@ jobs:
         uses: sneat-co/cicd/actions/setup-pnpm-node@main
         with:
           working-directory: landings
+          node-version: "22.23.4"
 
       - name: Install Chromium
         working-directory: landings
