@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Yachtius tech stack — from landing page to boat logbook"
+  description="The tools behind Yachtius's live site and the Sneat building blocks planned for a connected boat logbook."
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">About Yachtius</p>
+      <h1>The technology behind Yachtius</h1>
+      <p class="lede">
+        A boat has a long memory: documents, equipment, service dates and costs all
+        belong to the same vessel. Yachtius is being built to keep that history
+        together. This page explains the live website and the product architecture
+        we are working toward.
+      </p>
+
+      <h2>The site you are using today</h2>
+      <p>
+        This English-language site is built with <a href="https://astro.build/">Astro</a>
+        and plain CSS. Astro produces static pages for the product overview,
+        privacy information and this page. Shared layout and design tokens keep
+        the pages readable on a phone at the dock as well as at a desk.
+      </p>
+      <p>
+        <a href="https://www.cloudflare.com/developer-platform/products/workers/">Cloudflare Workers</a>
+        serves those files as static assets. Astro's sitemap integration makes
+        the pages discoverable. Browser checks cover the site's analytics
+        consent behavior, including restricted storage and failed location
+        lookups.
+      </p>
+
+      <h2>The boat logbook we are building</h2>
+      <p>
+        The owner cockpit is still in development. Its design follows the Sneat
+        platform's shared model: a vessel and its engines, sails and safety gear
+        are assets, while documents, calendar dates, contacts and costs can connect
+        to that same boat. That lets an insurance renewal sit beside the policy,
+        the marina contact and the vessel it covers, instead of being copied into
+        another isolated list.
+      </p>
+      <p>
+        Those connections are the goal of the product, not a feature of this
+        landing page yet. You can <a href="/#how-it-works">see the planned workflow</a>
+        or <a href="/#waitlist">join the waitlist</a> for early access.
+      </p>
+
+      <p class="back"><a href="/">← Back to Yachtius</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose { max-width: 760px; }
+  .prose h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin-bottom: var(--space-3); }
+  .prose h2 { font-size: 1.3rem; margin-top: var(--space-4); }
+  .lede { font-size: 1.1rem; }
+  .back { margin-top: var(--space-4); font-weight: 600; }
+</style>
