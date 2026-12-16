@@ -30,6 +30,36 @@ const why = [
 ---
 
 <BaseLayout>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Yachtius",
+        "url": "https://yachtius.com/",
+        "publisher": {
+          "@id": "https://sneat.co/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "Sneat Co.",
+        "url": "https://sneat.co",
+        "@id": "https://sneat.co/#organization"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Yachtius",
+        "url": "https://yachtius.com/",
+        "publisher": {
+          "@id": "https://sneat.co/#organization"
+        },
+        "description": "Sailing yachts, motor yachts, catamarans, cruisers — Yachtius keeps every haul-out, renewal, safety-gear expiry, document and cost in one home per vessel.",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web"
+      }
+    ]
+  })} />
   <!-- Hero -->
   <section class="hero">
     <div class="container">
